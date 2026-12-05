@@ -9,35 +9,42 @@ You can install directly in your `pip`:
 pip install bkmrks
 ```
 
-I recomend to use the [uv](https://docs.astral.sh/uv/getting-started/installation/#standalone-installer), so you can just use the command bellow and everything is installed:
-```shell
-uv add bkmrks
-uv run bkmrks --version
-```
+With uv, you can install the CLI with `uv tool install bkmrks` or run it with `uvx bkmrks`.
 
-But you can use everything as a tool, for example:
-```shell
-uvx bkmrks --version
-```
+## Quick start
 
-## How to use
+Run this in the directory where you want to keep your bookmarks.
 
-You can start just rendering your first bookmarks page with:
 ```shell
 bkmrks render
 ```
-That will create your rendered homepage at the `public` folder.
 
-Edit the `bookmarks/index.yaml` file with your own bookmarks.
-The `yaml` file has the first node to `lines` and the second node for `urls`.
+Open `public/index.html` to see the sample page. Edit `catalogs/index.yaml` or use the CLI to add a bookmark.
 
-You can modify the template in the template folder.
-
-That's the basic usage!
-But you can understand more using the help:
 ```shell
-bkmrks --help
+bkmrks add https://example.com
 ```
+
+Use `bkmrks load bookmarks.html -c imported` to import links from an HTML file into a catalog named `imported`. Importing replaces the selected catalog. Both `add` and `load` render the site automatically.
+
+`bkmrks --help` lists all commands. Use `bkmrks add --help` for the options and defaults of a specific command.
+
+## Bookmark directory
+
+`BKMRKS_DIR_ROOT` sets the base directory for catalogs, templates, and generated pages. It defaults to the current working directory. To use a different directory, create it first.
+
+```shell
+mkdir -p "$HOME/my-bookmarks"
+BKMRKS_DIR_ROOT="$HOME/my-bookmarks" bkmrks render
+```
+
+To reuse the setting across commands, export it in your shell or add `BKMRKS_DIR_ROOT=/absolute/path/to/my-bookmarks` to your `.env` file. Shell settings take precedence. Relative paths resolve from the directory where you run the CLI.
+
+Rendering creates the following directories under the root as needed.
+
+- `catalogs/` stores the YAML bookmark catalogs. On a fresh root, Bkmrks creates a sample `catalogs/index.yaml` that you can edit.
+- `templates/` contains the HTML, CSS, and JavaScript you can customize. Bkmrks copies in any missing default files.
+- `public/` contains the generated site. Bkmrks replaces the generated files on each render.
 
 ## See Also
 
